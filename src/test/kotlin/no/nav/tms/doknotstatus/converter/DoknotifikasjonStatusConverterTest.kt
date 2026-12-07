@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import io.kotest.assertions.throwables.shouldNotThrow
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.runBlocking
+import no.nav.doknotifikasjon.schemas.Doknotifikasjon
 import no.nav.doknotifikasjon.schemas.DoknotifikasjonStatus
 import org.apache.kafka.clients.consumer.ConsumerRecord
 import org.apache.kafka.clients.consumer.MockConsumer
@@ -26,6 +27,17 @@ class DoknotifikasjonStatusConverterTest {
         it.schedulePollTask { syncTransaction() }
     }
 
+    @Test
+    fun `DoknotifikasjonStatus-schema er godtatt av avro`() {
+        DoknotifikasjonStatusConverter(
+            consumer = doknotKafkaConsumer,
+            producer = mockProducer,
+            doknotifikasjonStatusTopic = "stub",
+            brukervarselTopic = "stub"
+        ) // Trigg initialisering av allowList
+
+        AvroAllowlist.isAllowed(DoknotifikasjonStatus::class)
+    }
 
     @Test
     fun `Konverter doknotstatus-melding til intern river-melding`() {

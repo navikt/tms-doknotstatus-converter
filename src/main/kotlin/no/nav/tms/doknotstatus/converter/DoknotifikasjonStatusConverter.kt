@@ -42,6 +42,10 @@ class DoknotifikasjonStatusConverter(
         get() = Dispatchers.IO + job
     private val job: Job = Job()
 
+    init {
+        AvroAllowlist.init()
+    }
+
     fun isAlive() = job.isActive
 
     fun startPolling() {
