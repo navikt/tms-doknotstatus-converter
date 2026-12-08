@@ -1,9 +1,9 @@
 [versions]
 avro = "6.2.1"
-
+doknotSchema = "2.0.0"
 
 [libraries]
 
 avro-serializer = { group = "io.confluent", name = "kafka-avro-serializer", version.ref = "avro" }
-nav-doknotifikasjon = { group = "no.nav.teamdokumenthandtering", name="teamdokumenthandtering-avro-schemas", version="1.1.11"}
+nav-doknotifikasjon = { group = "no.nav.teamdokumenthandtering", name="teamdokumenthandtering-avro-schemas", version.ref = "doknotSchema"}
 
