@@ -36,7 +36,7 @@ class DoknotifikasjonStatusConverterTest {
             brukervarselTopic = "stub"
         ) // Trigg initialisering av allowList
 
-        AvroAllowlist.isAllowed(DoknotifikasjonStatus::class)
+        AvroAllowlist.isAllowed(DoknotifikasjonStatus::class) shouldBe true
     }
 
     @Test
